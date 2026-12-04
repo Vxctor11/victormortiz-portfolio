@@ -1,0 +1,31 @@
+import { skillGroups } from '../../data/skills';
+import { Reveal } from '../ui/Reveal';
+import { Section } from '../ui/Section';
+
+export function Skills() {
+  return (
+    <Section id="skills" eyebrow="skills" title="Skills">
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((group, i) => (
+          <li key={group.id}>
+            <Reveal delay={i * 0.08} className="h-full">
+              <div className="h-full rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <h3 className="font-semibold">{group.title}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-200"
+                    >
+                      {skill.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

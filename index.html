@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Víctor M. Ortiz — Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Víctor M. Ortiz, Software Developer in Puerto Rico. Internal business applications built with React, Node.js, Express and MySQL."
+    />
+    <meta name="author" content="Víctor M. Ortiz" />
+    <meta name="theme-color" content="#be123c" />
+    <link rel="canonical" href="https://victormortiz.netlify.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Víctor M. Ortiz — Software Developer" />
+    <meta
+      property="og:description"
+      content="I build and maintain internal business applications with React, Node.js and MySQL."
+    />
+    <meta property="og:url" content="https://victormortiz.netlify.app/" />
+    <meta property="og:image" content="https://victormortiz.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Apply the theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!--
+      Static form so Netlify detects the "contact" form at deploy time.
+      The real form is rendered by React and POSTs with form-name=contact.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
