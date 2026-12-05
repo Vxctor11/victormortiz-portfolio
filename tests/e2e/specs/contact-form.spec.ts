@@ -16,7 +16,7 @@ test.describe('Contact form', () => {
   });
 
   test('empty: shows an accessible error for each required field and does not submit', async ({ page }) => {
-    const requests = await form.mockNetlifySubmission();
+    const requests = await form.mockFormSubmission();
 
     await form.submit.click();
 
@@ -42,7 +42,7 @@ test.describe('Contact form', () => {
   });
 
   test('invalid email: shows the error only on the email field and does not submit', async ({ page }) => {
-    const requests = await form.mockNetlifySubmission();
+    const requests = await form.mockFormSubmission();
 
     await form.fill({ ...VALID, email: 'ana.tester@' });
     await form.submit.click();
@@ -68,8 +68,8 @@ test.describe('Contact form', () => {
     await expect(form.email).toHaveAttribute('aria-invalid', 'false');
   });
 
-  test('valid: submits to Netlify Forms, confirms it and clears the form', async () => {
-    const requests = await form.mockNetlifySubmission(200);
+  test('valid: submits to Web3Forms, confirms it and clears the form', async () => {
+    const requests = await form.mockFormSubmission(200);
 
     await form.fill(VALID);
     await form.submit.click();
@@ -79,12 +79,13 @@ test.describe('Contact form', () => {
 
     const request = requests[0]!;
     expect(request.method()).toBe('POST');
-    expect(request.headers()['content-type']).toBe('application/x-www-form-urlencoded');
-    const body = new URLSearchParams(request.postData() ?? '');
-    expect(body.get('form-name')).toBe('contact');
-    expect(body.get('name')).toBe(VALID.name);
-    expect(body.get('email')).toBe(VALID.email);
-    expect(body.get('message')).toBe(VALID.message);
+    expect(request.headers()['content-type']).toBe('application/json');
+    const body = request.postDataJSON() as Record<string, string>;
+    expect(body.access_key).toBeTruthy();
+    expect(body.botcheck).toBe('');
+    expect(body.name).toBe(VALID.name);
+    expect(body.email).toBe(VALID.email);
+    expect(body.message).toBe(VALID.message);
 
     await expect(form.name).toHaveValue('');
     await expect(form.email).toHaveValue('');
@@ -93,7 +94,7 @@ test.describe('Contact form', () => {
   });
 
   test('valid but the server fails: reports the error and keeps the data', async () => {
-    await form.mockNetlifySubmission(500);
+    await form.mockFormSubmission(500);
 
     await form.fill(VALID);
     await form.submit.click();
