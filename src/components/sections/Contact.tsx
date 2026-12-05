@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '../../data/contact';
 import { profile } from '../../data/profile';
 import { GitHubIcon, LinkedInIcon, MailIcon } from '../ui/Icons';
 import { Reveal } from '../ui/Reveal';
@@ -55,13 +56,19 @@ export function Contact() {
 
     setStatus('submitting');
     try {
-      const body = new URLSearchParams({ 'form-name': 'contact', 'bot-field': botField, ...values });
-      const response = await fetch('/', {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New message from ${values.name} (portfolio)`,
+          from_name: 'Portfolio contact form',
+          botcheck: botField,
+          ...values,
+        }),
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
+      if (!response.ok || !result?.success) throw new Error(`HTTP ${response.status}`);
       setStatus('success');
       setValues(EMPTY);
       setErrors({});
@@ -117,18 +124,15 @@ export function Contact() {
           <form
             ref={formRef}
             name="contact"
-            method="POST"
-            data-netlify="true"
             noValidate
             onSubmit={onSubmit}
             aria-label="Contact form"
             className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
           >
-            <input type="hidden" name="form-name" value="contact" />
             <p hidden>
               <label>
                 Don’t fill this out if you’re human:{' '}
-                <input name="bot-field" tabIndex={-1} autoComplete="off" value={botField} onChange={(e) => setBotField(e.target.value)} />
+                <input name="botcheck" tabIndex={-1} autoComplete="off" value={botField} onChange={(e) => setBotField(e.target.value)} />
               </label>
             </p>
 

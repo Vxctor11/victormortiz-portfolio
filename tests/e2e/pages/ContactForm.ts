@@ -1,6 +1,6 @@
 import type { Locator, Page, Request } from '@playwright/test';
 
-/** Page Object for the contact form (Netlify Forms). */
+/** Page Object for the contact form (Web3Forms). */
 export class ContactForm {
   readonly page: Page;
   readonly form: Locator;
@@ -33,19 +33,20 @@ export class ContactForm {
   }
 
   /**
-   * Intercepts the POST to Netlify Forms (which doesn't exist locally) and answers with `status`.
+   * Intercepts the POST to Web3Forms (so tests never hit the real API) and answers with `status`.
+   * Web3Forms replies with JSON `{ success }`; `success` follows the HTTP status.
    * Returns the array where captured requests accumulate.
    */
-  async mockNetlifySubmission(status = 200): Promise<Request[]> {
+  async mockFormSubmission(status = 200): Promise<Request[]> {
     const captured: Request[] = [];
-    await this.page.route(
-      (url) => url.pathname === '/',
-      async (route) => {
-        if (route.request().method() !== 'POST') return route.continue();
-        captured.push(route.request());
-        await route.fulfill({ status, body: '' });
-      },
-    );
+    await this.page.route('https://api.web3forms.com/submit', async (route) => {
+      captured.push(route.request());
+      await route.fulfill({
+        status,
+        contentType: 'application/json',
+        body: JSON.stringify({ success: status < 400, message: status < 400 ? 'Email sent successfully!' : 'Error' }),
+      });
+    });
     return captured;
   }
 }
