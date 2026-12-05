@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * Las pruebas corren contra el build de producción (`vite preview`)
- * para validar exactamente lo que se despliega en Netlify.
+ * para validar exactamente lo que se despliega en GitHub Pages.
  */
 export default defineConfig({
   testDir: './tests/e2e/specs',
