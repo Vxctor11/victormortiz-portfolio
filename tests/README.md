@@ -1,6 +1,6 @@
 # End-to-end tests — Playwright + TypeScript
 
-E2E suite for the portfolio. It runs against the **production build** (`vite build` + `vite preview`), the same code that gets deployed to Netlify.
+E2E suite for the portfolio. It runs against the **production build** (`vite build` + `vite preview`), the same code that gets deployed to GitHub Pages.
 
 ```bash
 npm run test:e2e          # run the whole suite (builds and starts the server itself)
@@ -15,7 +15,7 @@ tests/e2e/
 ├── pages/                  # Page Object Model
 │   ├── PortfolioPage.ts    # navbar, sections, theme toggle, helpers (overflow, localStorage)
 │   ├── ProjectsSection.ts  # category filter and project cards
-│   ├── ContactForm.ts      # fields, errors, messages and Netlify Forms mock
+│   ├── ContactForm.ts      # fields, errors, messages and Web3Forms mock
 │   └── MobileMenu.ts       # hamburger button and mobile menu
 └── specs/                  # Test cases (they only talk to Page Objects)
 ```
@@ -60,7 +60,7 @@ tests/e2e/
 - **Empty**: one error per field, a "Please fix the 3 highlighted fields." summary, `aria-invalid="true"` and `aria-describedby` pointing at the message, focus on the first invalid field and **no request sent**.
 - **Invalid email**: only the email shows an error, it receives focus, and nothing is sent.
 - Fixing a field clears its error.
-- **Valid**: the POST is intercepted with `page.route` (Netlify Forms doesn’t exist locally). The test checks the method, the `Content-Type`, that the body includes `form-name=contact` and the values, the success message, and that the form is cleared.
+- **Valid**: the POST to `https://api.web3forms.com/submit` is intercepted with `page.route`, so tests never send real email. The test checks the method, the JSON `Content-Type`, that the body includes the access key, an empty honeypot and the values, the success message, and that the form is cleared.
 - **Server error** (HTTP 500): an error message is shown and the typed data is kept.
 
 ## Design decisions (talking points for interviews)
