@@ -1,6 +1,17 @@
+import type { CSSProperties } from 'react';
 import { skillGroups } from '../../data/skills';
 import { Reveal } from '../ui/Reveal';
 import { Section } from '../ui/Section';
+
+/**
+ * Hover highlight in the skill's brand color (set as --brand on the chip):
+ * a brand-colored outline plus a light tint of it over the chip background.
+ * Text color is unchanged so it stays readable with light brands like JavaScript.
+ */
+const BRAND_HOVER =
+  'transition-colors duration-200 hover:ring-1 hover:ring-[var(--brand)] ' +
+  'hover:bg-[color-mix(in_srgb,var(--brand)_18%,var(--color-slate-100))] ' +
+  'dark:hover:bg-[color-mix(in_srgb,var(--brand)_25%,var(--color-slate-800))]';
 
 export function Skills() {
   return (
@@ -15,7 +26,10 @@ export function Skills() {
                   {group.skills.map((skill) => (
                     <li
                       key={skill.name}
-                      className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-200"
+                      style={skill.color ? ({ '--brand': skill.color } as CSSProperties) : undefined}
+                      className={`rounded-md bg-slate-100 px-2.5 py-1 font-mono text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-200 ${
+                        skill.color ? BRAND_HOVER : ''
+                      }`}
                     >
                       {skill.name}
                     </li>

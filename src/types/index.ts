@@ -18,6 +18,8 @@ export interface Project {
 
 export interface Skill {
   name: string;
+  /** Brand color of the skill's logo (hex), used for the hover highlight. */
+  color?: string;
 }
 
 export interface SkillGroup {
