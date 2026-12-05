@@ -83,6 +83,8 @@ test.describe('Contact form', () => {
     const body = request.postDataJSON() as Record<string, string>;
     expect(body.access_key).toBeTruthy();
     expect(body.botcheck).toBe('');
+    expect(body.subject).toBe(`Nuevo mensaje de ${VALID.name} · victormortiz.com`);
+    expect(body.replyto).toBe(VALID.email);
     expect(body.name).toBe(VALID.name);
     expect(body.email).toBe(VALID.email);
     expect(body.message).toBe(VALID.message);

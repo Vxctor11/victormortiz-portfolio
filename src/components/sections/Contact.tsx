@@ -61,8 +61,9 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New message from ${values.name} (portfolio)`,
-          from_name: 'Portfolio contact form',
+          subject: `Nuevo mensaje de ${values.name.trim()} · victormortiz.com`,
+          from_name: 'Portfolio · victormortiz.com',
+          replyto: values.email.trim(),
           botcheck: botField,
           ...values,
         }),
