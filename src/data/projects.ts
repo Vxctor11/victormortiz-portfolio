@@ -14,7 +14,6 @@ export const projects: Project[] = [
     stack: ['React (Vite)', 'Node.js', 'Express', 'MySQL'],
     context: 'Internal tool · Claro Puerto Rico',
     award: '2nd place, Claro Evolution Awards 2025',
-    privateNote: 'Internal company tool, code not public',
   },
   {
     id: 'qr-package-tracking',
@@ -24,27 +23,22 @@ export const projects: Project[] = [
     category: 'Low-code',
     stack: ['Power Apps', 'SharePoint Lists'],
     context: 'Internal tool · Claro Puerto Rico',
-    privateNote: 'Internal company tool, code not public',
   },
   {
     id: 'film-nexus',
     title: 'Film Nexus',
     description: 'Movie discovery web app with search, detail views and reviews, consuming a third-party REST API.',
-    category: 'Frontend',
-    stack: ['REST API', '[PENDING: rest of the stack]'],
+    category: 'Full Stack',
+    stack: ['React (Vite)', 'React Router', 'React Bootstrap', 'Axios', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     context: 'Team project · Ironhack',
-    demoUrl: 'https://filmnexus.netlify.app',
-    repoUrl: '[PENDING: Film Nexus repo URL]',
   },
   {
     id: 'pokescroll',
     title: 'PokeScroll',
     description: 'Pokédex-style browser built on a public API, with infinite scroll and detail views for each entry.',
     category: 'Frontend',
-    stack: ['REST API', '[PENDING: rest of the stack]'],
+    stack: ['React (Vite)', 'React Router', 'React Bootstrap', 'Tailwind CSS', 'Axios', 'json-server'],
     context: 'Team project · Ironhack',
-    demoUrl: 'https://pokescrollapp.netlify.app',
-    repoUrl: '[PENDING: PokeScroll repo URL]',
   },
 ];
 
